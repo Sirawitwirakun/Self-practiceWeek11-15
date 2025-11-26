@@ -1,0 +1,17 @@
+ในสัปดาห์นี้เนื่อหาส่วนใหญ่จะเป็นการทบทวนที่เรียนมาให้และเพิ่มเนื้อหาที่ควรเอาไปใช้เช่น
+try {
+  const quotes = await loadQuotes()
+} catch (error) {
+  alert(error)
+}
+
+เพื่อเอาไว้จับ error และแสดงผล error ออกมา
+
+ได้ลองดึงข้อมูลโดยใช้ fetch api
+ได้กลับมาทบทวน dom manipulation โดยใช้ method ต่างๆ ที่ใช้บ่อยๆก็จะมี
+document.getElementById("ID")
+document.querySelector("#myDiv")     // หา ID
+document.querySelector(".item")      // หา class
+document.querySelector("ul > li")    // ใช้ selector ซับซ้อน
+const pQuote = document.createElement("p"); //สร้าง tag <p></p>
+pQuote.textContent = "Hello World";   // <p>Hello World</p>

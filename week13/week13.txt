@@ -1,0 +1,26 @@
+week นี้ผมได้ลองใช้งาน keycloak  โดยเริ่มจากการ 
+import Keycloak from 'keycloak-js';
+
+const keycloak = new Keycloak({
+  url: "https://bscit.sit.kmutt.ac.th/intproj25/ft/keycloak/",
+  realm: "itb-ecors",
+  clientId: "itb-ecors-nw4"
+});
+ในส่วนนี้คือการ setting url,realm ของตัว keycloak ที่เราจะ redirectUrl ไปตอนจะ login โดยที่ flow การทำงานของสัปดาห์นี่คือจากหน้า index.html พอกดปุ่ม login แล้ว
+จะพาไปหน้า reserve.html โดยใช้ code นี้
+
+function login() {
+    window.location.href = '/intproj25/nw4/itb-ecors/reserve.html'; // window.location.href ให้เปลี่ยนหน้าไปหน้า reserve.html
+}
+
+document.querySelector('.ecors-button-manage').onclick = login;
+
+หลังจากไปถึงหน้า reserve.html แล้วจะให้ทำการ login ผ่าน keycloak โดยใช้
+
+keycloak.init({ onLoad: 'login-required' }){
+    keycloak.login();
+  }
+
+  { onLoad: 'login-required' } คือการตรวจสอบว่าผู้ใช้ login แล้วหรือยังถ้ายังจะพาไปหน้า keycloak login
+
+ปล.ในส่วนของสัปดาห์แรกจะยังไม่ค่อยมีอะไรเพราะจะเป็นในส่วนเพื่อนของผมทำ backend get api มาให้ผมแสดงในตารางเฉย

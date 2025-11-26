@@ -1,0 +1,15 @@
+ใน week นี้ผมได้มาทำหน้า reserve เพิ่มหลังจาก login ได้แล้วก็จะให้มีหน้าในส่วนของตัวเลือกการ declare โดยจะเอาข้อมูลจาก database มาให้ผมแสดงโดยให้ backend app.get มา
+และเมื่อเลือกแล้วกดปุ่ม declare ก็จะมีการ ใช้ .post เพื่อเอาข้อมูลขึ้น database หากมีข้อมูลซ้ำก็จะให้ขึ้น error 409 conflict
+
+แล้วก็ทำในส่วนของ keycloak.logout ต่อในส่วนนี้เราต้องการให้ logout แล้วพากลับไปหน้า index.html เราจึงใช้
+const redirectUri = window.location.origin + BASE_PATH + 'index.html'
+และตอนให้ keycloak.logout ก็เรียกใช้งาน redirectUri
+
+ตัวอย่าง code ที่ใช้งาน
+document.querySelector('.ecors-button-signout').onclick = function () {
+  const redirectUri = window.location.origin + BASE_PATH + 'index.html';
+  
+  keycloak.logout({
+    redirectUri
+  });
+};
